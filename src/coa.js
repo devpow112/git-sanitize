@@ -1,5 +1,5 @@
 import { ResetMode, simpleGit } from 'simple-git';
-import { isString } from 'lodash';
+import isString from 'lodash/isString.js';
 import { promisify } from 'util';
 import { unlink as unlinkCallback } from 'fs';
 
