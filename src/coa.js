@@ -14,12 +14,18 @@ const getCompleteFileList = async git => {
 const shouldClean = async git =>
   (await getCompleteFileList(git)).length !== 0;
 
+const getCleanableFileList = async git => {
+  const status = await git.status(['--ignored']);
+
+  return [...status.not_added, ...(status.ignored ?? [])];
+};
+
 const forceClean = async (git, root) => {
   try {
     await git.clean('fdfx');
   } catch {
     // handles cases on windows where path can be too long to clean
-    const files = await getCompleteFileList(git);
+    const files = await getCleanableFileList(git);
 
     for (const file of files) {
       await rm(join(root, file), { recursive: true, force: true });
