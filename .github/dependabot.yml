@@ -34,11 +34,6 @@ updates:
       prefix: chore
       include: scope
     groups:
-      babel:
-        dependency-type: development
-        patterns:
-          - '@babel/*'
-          - '@devpow112/babel-*'
       eslint:
         dependency-type: development
         patterns:

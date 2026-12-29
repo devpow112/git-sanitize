@@ -2,4 +2,8 @@
 
 import { execute } from './coa.js';
 
-execute().catch(() => process.exit(1));
+execute().catch(error => {
+  console.error(error.message.trim());
+
+  process.exitCode = 1;
+});

@@ -3,7 +3,7 @@
 [![License][License Badge]](LICENSE)
 [![Version][Version Badge]][Version Package]
 [![Release][Release Badge]][Release Workflow]
-[![Node Version][Node Version Badge]](package.json#L61)
+[![Node Version][Node Version Badge]](package.json)
 
 Git custom command that will do a full "sanitize" of a branch. This will reset
 the branch and all submodules to be back to the branches `HEAD` state by
@@ -43,7 +43,7 @@ npm i
 
 ### Testing
 
-Build and run the CLI in temporary Git repositories with Node's test runner.
+Run the CLI in temporary Git repositories with Node's test runner.
 
 ```console
 npm test
@@ -86,14 +86,6 @@ npm run fix:md
 
 # package.json only
 npm run fix:pkg
-```
-
-### Building
-
-Run a build via `npm`.
-
-```console
-npm run build
 ```
 
 <!-- links -->
