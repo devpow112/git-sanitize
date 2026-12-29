@@ -33,6 +33,9 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      - dependency-name: eslint
+        versions: '>= 10'
     groups:
       eslint:
         dependency-type: development
