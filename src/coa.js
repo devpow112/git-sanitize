@@ -39,6 +39,20 @@ const submoduleForEach = async (git, args) => {
   await git.subModule(['foreach', '--recursive', 'git', ...args]);
 };
 
+const isSubmoduleDirty = async git => {
+  const result = await git.subModule([
+    'foreach',
+    '--quiet',
+    '--recursive',
+    'git',
+    'status',
+    '--porcelain',
+    '--ignored'
+  ]);
+
+  return result.trim() !== '';
+};
+
 export const execute = async () => {
   const git = simpleGit();
 
@@ -50,7 +64,12 @@ export const execute = async () => {
 
   await git.cwd(root);
 
-  if (!(await shouldClean(git))) {
+  const runSubmoduleCommands = await hasSubmodules(git);
+
+  if (
+    !(await shouldClean(git)) &&
+    !(runSubmoduleCommands && await isSubmoduleDirty(git))
+  ) {
     console.log('Already sanitized.');
 
     return;
@@ -59,8 +78,6 @@ export const execute = async () => {
   console.log('Cleaning...');
 
   await forceClean(git, root);
-
-  const runSubmoduleCommands = await hasSubmodules(git);
 
   if (runSubmoduleCommands) {
     console.log('Cleaning submodules...');
