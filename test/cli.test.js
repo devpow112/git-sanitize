@@ -190,6 +190,25 @@ describe('git sanitize', { concurrency: true }, () => {
     assert.equal(await repo.git('status', '--porcelain'), '');
   });
 
+  it('removes ignored files in otherwise clean submodules', async t => {
+    const { repo, repository } = await setup(t);
+    const library = await repository('library');
+
+    await repo.git('submodule', 'add', '--quiet', library.cwd, 'library');
+    await repo.git('commit', '--quiet', '--message', 'Add submodule');
+    await repo.write(join('library', 'ignored'), 'temporary');
+
+    assert.equal(await repo.git('status', '--porcelain'), '');
+    assert.deepEqual(await repo.sanitize(), [
+      'Cleaning...',
+      'Cleaning submodules...',
+      'Resetting...',
+      'Resetting submodules...',
+      'Sanitized.'
+    ]);
+    assert.equal(await repo.exists(join('library', 'ignored')), false);
+  });
+
   it('fails outside of a git repository', async t => {
     const { directory } = await setup(t);
     const plain = await directory('plain');
