@@ -29,7 +29,7 @@
     "fix:js": "npm run -s lint:js -- --fix",
     "fix:md": "npm run -s lint:md -- --fix",
     "fix:pkg": "npm pkg fix && sort-package-json",
-    "lint": "run-s -s lint:git lint:js lint:md",
+    "lint": "run-s -s lint:git lint:js lint:md lint:pkg",
     "lint:git": "commitlint --from origin/main --to HEAD",
     "lint:js": "eslint",
     "lint:md": "markdownlint . --ignore-path .gitignore",
