@@ -136,6 +136,23 @@ describe('git sanitize', { concurrency: true }, () => {
     assert.equal(await repo.exists('untracked'), false);
   });
 
+  it('sanitizes the whole repository from a subdirectory', async t => {
+    const { directory, repo } = await setup(t);
+    const nested = await directory(join('repo', 'nested'));
+
+    await nested.write('tracked', 'original');
+    await repo.git('add', '.');
+    await repo.git('commit', '--quiet', '--message', 'Add nested');
+    await repo.write('tracked', 'modified');
+    await repo.write('untracked', 'temporary');
+    await nested.write('untracked', 'temporary');
+    await nested.sanitize();
+
+    assert.equal(await repo.read('tracked'), 'original');
+    assert.equal(await repo.exists('untracked'), false);
+    assert.equal(await nested.exists('untracked'), false);
+  });
+
   it('removes ignored files when the working tree looks clean', async t => {
     const { repo } = await setup(t);
 
