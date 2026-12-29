@@ -1,4 +1,5 @@
 import { ResetMode, simpleGit } from 'simple-git';
+import { join } from 'node:path';
 import { rm } from 'node:fs/promises';
 
 const getCompleteFileList = async git => {
@@ -13,7 +14,7 @@ const getCompleteFileList = async git => {
 const shouldClean = async git =>
   (await getCompleteFileList(git)).length !== 0;
 
-const forceClean = async git => {
+const forceClean = async (git, root) => {
   try {
     await git.clean('fdfx');
   } catch {
@@ -21,7 +22,7 @@ const forceClean = async git => {
     const files = await getCompleteFileList(git);
 
     for (const file of files) {
-      await rm(file, { recursive: true, force: true });
+      await rm(join(root, file), { recursive: true, force: true });
     }
 
     await git.clean('fdfx');
@@ -45,6 +46,10 @@ export const execute = async () => {
     throw new Error('Not a git repository.');
   }
 
+  const root = await git.revparse(['--show-toplevel']);
+
+  await git.cwd(root);
+
   if (!(await shouldClean(git))) {
     console.log('Already sanitized.');
 
@@ -53,7 +58,7 @@ export const execute = async () => {
 
   console.log('Cleaning...');
 
-  await forceClean(git);
+  await forceClean(git, root);
 
   const runSubmoduleCommands = await hasSubmodules(git);
 
