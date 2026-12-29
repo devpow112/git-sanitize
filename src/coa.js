@@ -1,28 +1,17 @@
 import { ResetMode, simpleGit } from 'simple-git';
-import isString from 'lodash/isString.js';
-import { promisify } from 'util';
-import { unlink as unlinkCallback } from 'fs';
-
-const options = {
-  baseDir: process.cwd(),
-  binary: 'git',
-  maxConcurrentProcesses: 1
-};
-
-const unlink = promisify(unlinkCallback);
+import { rm } from 'node:fs/promises';
 
 const getCompleteFileList = async git => {
   const status = await git.status(['--ignored']);
 
   return [
-    ...status.files,
-    ...(status.ignored ? status.ignored : [])
+    ...status.files.map(({ path }) => path),
+    ...(status.ignored ?? [])
   ];
 };
 
-const shouldClean = async git => {
-  return (await getCompleteFileList(git)).length !== 0;
-};
+const shouldClean = async git =>
+  (await getCompleteFileList(git)).length !== 0;
 
 const forceClean = async git => {
   try {
@@ -32,9 +21,9 @@ const forceClean = async git => {
     const files = await getCompleteFileList(git);
 
     for (const file of files) {
-      await unlink(file);
+      await rm(file, { recursive: true, force: true });
     }
-  } finally {
+
     await git.clean('fdfx');
   }
 };
@@ -42,7 +31,7 @@ const forceClean = async git => {
 const hasSubmodules = async git => {
   const result = await git.subModule('status');
 
-  return isString(result) && result.trim() !== '';
+  return result.trim() !== '';
 };
 
 const submoduleForEach = async (git, args) => {
@@ -50,9 +39,11 @@ const submoduleForEach = async (git, args) => {
 };
 
 export const execute = async () => {
-  const git = simpleGit(options);
+  const git = simpleGit();
 
-  await git.checkIsRepo();
+  if (!(await git.checkIsRepo())) {
+    throw new Error('Not a git repository.');
+  }
 
   if (!(await shouldClean(git))) {
     console.log('Already sanitized.');

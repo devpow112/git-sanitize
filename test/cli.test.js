@@ -1,12 +1,17 @@
-const assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
-const { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } =
-  require('node:fs');
-const { join } = require('node:path');
-const { test: nodeTest } = require('node:test');
-const { tmpdir } = require('node:os');
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+import { test as nodeTest } from 'node:test';
+import { tmpdir } from 'node:os';
 
-const cli = join(__dirname, '..', 'dist', 'cli.js');
+const cli = join(import.meta.dirname, '..', 'src', 'cli.js');
 
 const repository = t => {
   const cwd = mkdtempSync(join(tmpdir(), 'git-sanitize-'));

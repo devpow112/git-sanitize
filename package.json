@@ -16,47 +16,40 @@
   },
   "license": "MIT",
   "author": "Devon Powell <devon.f.powell@gmail.com>",
+  "type": "module",
   "bin": {
-    "git-sanitize": "dist/cli.js"
+    "git-sanitize": "src/cli.js"
   },
   "files": [
-    "dist/**/*.js"
+    "src/**/*.js"
   ],
   "scripts": {
-    "prebuild": "rimraf dist/",
-    "build": "babel --verbose --out-dir dist src",
-    "fix": "run-s -s fix:js fix:md fix:pkg",
+    "fix": "npm run -s fix:js && npm run -s fix:md && npm run -s fix:pkg",
     "fix:js": "npm run -s lint:js -- --fix",
     "fix:md": "npm run -s lint:md -- --fix",
     "fix:pkg": "npm pkg fix && sort-package-json",
-    "lint": "run-s -s lint:git lint:js lint:md lint:pkg",
+    "lint": "npm run -s lint:git && npm run -s lint:js && npm run -s lint:md && npm run -s lint:pkg",
     "lint:git": "commitlint --from origin/main --to HEAD",
     "lint:js": "eslint",
     "lint:md": "markdownlint . --ignore-path .gitignore",
     "lint:pkg": "sort-package-json --check",
-    "test": "npm run build && node --test"
+    "test": "node --test"
   },
   "dependencies": {
-    "lodash": "^4",
     "simple-git": "^4"
   },
   "devDependencies": {
-    "@babel/cli": "^8",
-    "@babel/register": "^8",
     "@commitlint/cli": "^21",
-    "@devpow112/babel-config": "^1",
     "@devpow112/commitlint-config": "^2",
     "@devpow112/eslint-config": "^4",
     "@devpow112/semantic-release-config": "^4",
     "eslint": "^10",
     "markdownlint-cli": "^0.50",
-    "npm-run-all": "^4",
-    "rimraf": "^6",
     "semantic-release": "^26",
     "sort-package-json": "^4"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "preferGlobal": true,
   "publishConfig": {

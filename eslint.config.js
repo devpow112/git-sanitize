@@ -1,10 +1,10 @@
-const { nodeConfigs, testConfigs } = require('@devpow112/eslint-config');
-const { defineConfig, includeIgnoreFile } = require('eslint/config');
-const { resolve } = require('node:path');
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
+import { nodeConfigs, testConfigs } from '@devpow112/eslint-config';
+import { resolve } from 'node:path';
 
-const gitignorePath = resolve(__dirname, '.gitignore');
+const gitignorePath = resolve(import.meta.dirname, '.gitignore');
 
-module.exports = defineConfig([
+export default defineConfig([
   includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
   ...nodeConfigs,
   ...testConfigs
