@@ -1,6 +1,4 @@
 import { ResetMode, simpleGit } from 'simple-git';
-import { join } from 'node:path';
-import { rm } from 'node:fs/promises';
 
 const getCompleteFileList = async git => {
   const status = await git.status(['--ignored']);
@@ -13,27 +11,6 @@ const getCompleteFileList = async git => {
 
 const shouldClean = async git =>
   (await getCompleteFileList(git)).length !== 0;
-
-const getCleanableFileList = async git => {
-  const status = await git.status(['--ignored']);
-
-  return [...status.not_added, ...(status.ignored ?? [])];
-};
-
-const forceClean = async (git, root) => {
-  try {
-    await git.clean('fdfx');
-  } catch {
-    // handles cases on windows where path can be too long to clean
-    const files = await getCleanableFileList(git);
-
-    for (const file of files) {
-      await rm(join(root, file), { recursive: true, force: true });
-    }
-
-    await git.clean('fdfx');
-  }
-};
 
 const hasSubmodules = async git => {
   const result = await git.subModule('status');
@@ -59,7 +36,10 @@ const isSubmoduleDirty = async git => {
   return result.trim() !== '';
 };
 
-export const execute = async (git = simpleGit()) => {
+// Windows git can't read or remove paths over MAX_PATH without this
+export const execute = async (
+  git = simpleGit({ config: ['core.longpaths=true'] })
+) => {
   if (!(await git.checkIsRepo())) {
     throw new Error('Not a git repository.');
   }
@@ -81,7 +61,7 @@ export const execute = async (git = simpleGit()) => {
 
   console.log('Cleaning...');
 
-  await forceClean(git, root);
+  await git.clean('fdfx');
 
   if (runSubmoduleCommands) {
     console.log('Cleaning submodules...');
