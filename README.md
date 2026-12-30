@@ -41,14 +41,6 @@ Install dependencies via `npm`.
 npm i
 ```
 
-### Testing
-
-Run the CLI in temporary Git repositories with Node's test runner.
-
-```console
-npm test
-```
-
 ### Linting
 
 Execute linters via `npm`.
@@ -68,6 +60,18 @@ npm run lint:md
 
 # package.json only
 npm run lint:pkg
+```
+
+### Testing
+
+Execute tests via `npm`.
+
+```console
+# lint and unit tests
+npm test
+
+# unit tests only
+npm run test:unit
 ```
 
 ### Fixing

@@ -33,7 +33,8 @@
     "lint:js": "eslint",
     "lint:md": "markdownlint . --ignore-path .gitignore",
     "lint:pkg": "sort-package-json --check",
-    "test": "node --test"
+    "test": "npm run -s lint && npm run -s test:unit",
+    "test:unit": "node --test"
   },
   "dependencies": {
     "simple-git": "^4"
