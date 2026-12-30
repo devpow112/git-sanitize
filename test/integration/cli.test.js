@@ -16,6 +16,7 @@ import { tmpdir } from 'node:os';
 
 const execFileAsync = promisify(execFile);
 const cli = join(import.meta.dirname, '..', '..', 'src', 'cli.js');
+const longPath = join(...Array.from({ length: 30 }, () => 'directory'));
 
 // Git hooks can export paths that would redirect Git to the caller's repo.
 const baseEnv = Object.fromEntries(
@@ -138,10 +139,9 @@ describe('git sanitize', { concurrency: true }, () => {
 
   it('removes untracked paths longer than MAX_PATH', async t => {
     const { repo } = await setup(t);
-    const nested = join(...Array.from({ length: 30 }, () => 'directory'));
 
-    await mkdir(join(repo.cwd, nested), { recursive: true });
-    await repo.write(join(nested, 'untracked'), 'temporary');
+    await mkdir(join(repo.cwd, longPath), { recursive: true });
+    await repo.write(join(longPath, 'untracked'), 'temporary');
     await repo.sanitize();
 
     assert.equal(await repo.exists('directory'), false);
@@ -218,6 +218,19 @@ describe('git sanitize', { concurrency: true }, () => {
       'Sanitized.'
     ]);
     assert.equal(await repo.exists(join('library', 'ignored')), false);
+  });
+
+  it('removes untracked paths longer than MAX_PATH in submodules', async t => {
+    const { repo, repository } = await setup(t);
+    const library = await repository('library');
+
+    await repo.git('submodule', 'add', '--quiet', library.cwd, 'library');
+    await repo.git('commit', '--quiet', '--message', 'Add submodule');
+    await mkdir(join(repo.cwd, 'library', longPath), { recursive: true });
+    await repo.write(join('library', longPath, 'untracked'), 'temporary');
+    await repo.sanitize();
+
+    assert.equal(await repo.exists(join('library', 'directory')), false);
   });
 
   it('fails outside of a git repository', async t => {
