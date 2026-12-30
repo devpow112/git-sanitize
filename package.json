@@ -1,6 +1,6 @@
 {
   "name": "git-sanitize",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Git custom command that will do a full \"sanitize\" of a branch",
   "keywords": [
     "git",
