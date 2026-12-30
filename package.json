@@ -34,8 +34,8 @@
     "lint:md": "markdownlint . --ignore-path .gitignore",
     "lint:pkg": "sort-package-json --check",
     "test": "npm run -s lint && npm run -s test:unit && npm run -s test:integration && c8 check-coverage",
-    "test:integration": "c8 --no-clean node --test \"test/integration/**/*.test.js\"",
-    "test:unit": "c8 node --test \"test/unit/**/*.test.js\""
+    "test:integration": "c8 --no-clean node --test --test-reporter=spec \"test/integration/**/*.test.js\"",
+    "test:unit": "c8 node --test --test-reporter=spec \"test/unit/**/*.test.js\""
   },
   "dependencies": {
     "simple-git": "^4"
