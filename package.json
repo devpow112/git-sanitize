@@ -17,6 +17,7 @@
   "license": "MIT",
   "author": "Devon Powell <devon.f.powell@gmail.com>",
   "type": "module",
+  "exports": {},
   "bin": {
     "git-sanitize": "src/cli.js"
   },
