@@ -7,7 +7,6 @@ const createGit = (t, {
   files = [],
   ignored,
   isRepo = true,
-  root = 'root',
   submodules = ''
 } = {}) => {
   const subModule = async args => {
@@ -23,7 +22,7 @@ const createGit = (t, {
     clean: t.mock.fn(async () => {}),
     cwd: t.mock.fn(async () => {}),
     reset: t.mock.fn(async () => {}),
-    revparse: t.mock.fn(async () => root),
+    revparse: t.mock.fn(async () => 'root'),
     status: t.mock.fn(async () => ({
       files: files.map(path => ({ path })),
       ignored
