@@ -33,9 +33,9 @@
     "lint:js": "eslint",
     "lint:md": "markdownlint . --ignore-path .gitignore",
     "lint:pkg": "sort-package-json --check",
-    "test": "npm run -s lint && npm run -s test:unit && npm run -s test:integration",
-    "test:integration": "node --test \"test/integration/**/*.test.js\"",
-    "test:unit": "node --test \"test/unit/**/*.test.js\""
+    "test": "npm run -s lint && npm run -s test:unit && npm run -s test:integration && c8 check-coverage",
+    "test:integration": "c8 --no-clean node --test \"test/integration/**/*.test.js\"",
+    "test:unit": "c8 node --test \"test/unit/**/*.test.js\""
   },
   "dependencies": {
     "simple-git": "^4"
@@ -46,6 +46,7 @@
     "@devpow112/eslint-config": "^6",
     "@devpow112/semantic-release-config": "^4",
     "@eslint/compat": "^2",
+    "c8": "^12",
     "eslint": "^9",
     "markdownlint-cli": "^0.50",
     "semantic-release": "^26",
