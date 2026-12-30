@@ -42,7 +42,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21",
     "@devpow112/commitlint-config": "^2",
-    "@devpow112/eslint-config": "^5",
+    "@devpow112/eslint-config": "^6",
     "@devpow112/semantic-release-config": "^4",
     "@eslint/compat": "^2",
     "eslint": "^9",
