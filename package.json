@@ -21,6 +21,9 @@
   "bin": {
     "git-sanitize": "src/cli.js"
   },
+  "directories": {
+    "test": "test"
+  },
   "files": [
     "src/**/*.js"
   ],
