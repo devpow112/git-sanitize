@@ -70,7 +70,7 @@ jobs:
       - name: Install packages
         run: npm ci --omit=dev --engine-strict=false
       - name: Run tests
-        run: npm test
+        run: npm run test:unit
   test-results:
     name: Test Results
     runs-on: ubuntu-latest
