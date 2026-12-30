@@ -15,7 +15,7 @@ import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 
 const execFileAsync = promisify(execFile);
-const cli = join(import.meta.dirname, '..', 'src', 'cli.js');
+const cli = join(import.meta.dirname, '..', '..', 'src', 'cli.js');
 
 // Git hooks can export paths that would redirect Git to the caller's repo.
 const baseEnv = Object.fromEntries(

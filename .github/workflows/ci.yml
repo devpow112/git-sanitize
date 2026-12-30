@@ -69,8 +69,8 @@ jobs:
           cache: npm
       - name: Install packages
         run: npm ci --omit=dev --engine-strict=false
-      - name: Run tests
-        run: npm run test:unit
+      - name: Run tests (Integration)
+        run: npm run test:integration
   test-results:
     name: Test Results
     runs-on: ubuntu-latest
