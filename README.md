@@ -68,11 +68,14 @@ npm run lint:pkg
 Execute tests via `npm`.
 
 ```console
-# lint and unit tests
+# lint, unit and integration tests with coverage check
 npm test
 
 # unit tests only
 npm run test:unit
+
+# integration tests only
+npm run test:integration
 ```
 
 ### Fixing
