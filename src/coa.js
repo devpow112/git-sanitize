@@ -59,9 +59,7 @@ const isSubmoduleDirty = async git => {
   return result.trim() !== '';
 };
 
-export const execute = async () => {
-  const git = simpleGit();
-
+export const execute = async (git = simpleGit()) => {
   if (!(await git.checkIsRepo())) {
     throw new Error('Not a git repository.');
   }
