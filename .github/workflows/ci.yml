@@ -69,9 +69,9 @@ jobs:
           cache: npm
       - name: Install packages
         run: npm ci --engine-strict=false
-      - name: Run tests (Unit)
+      - name: Run tests (unit)
         run: npm run test:unit
-      - name: Run tests (Integration)
+      - name: Run tests (integration)
         run: npm run test:integration
       - name: Check coverage
         run: npx c8 check-coverage
