@@ -36,8 +36,8 @@ const isSubmoduleDirty = async git => {
   return result.trim() !== '';
 };
 
-// Windows git can't read or remove paths over MAX_PATH without this
 export const execute = async (
+  // Windows git can't read or remove paths over MAX_PATH without this
   git = simpleGit({ config: ['core.longpaths=true'] })
 ) => {
   if (!(await git.checkIsRepo())) {
