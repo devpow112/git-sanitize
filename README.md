@@ -3,6 +3,7 @@
 [![License][License Badge]](LICENSE)
 [![Version][Version Badge]][Version Package]
 [![Release][Release Badge]][Release Workflow]
+[![Coverage][Coverage Badge]][Coverage Report]
 [![Node Version][Node Version Badge]](package.json)
 
 Git custom command that will do a full "sanitize" of a branch. This will reset
@@ -99,3 +100,5 @@ npm run fix:pkg
 [Node Version Badge]: https://img.shields.io/node/v/git-sanitize
 [Release Badge]: https://github.com/devpow112/git-sanitize/actions/workflows/release.yml/badge.svg?branch=main
 [Release Workflow]: https://github.com/devpow112/git-sanitize/actions/workflows/release.yml?query=branch%3Amain
+[Coverage Badge]: https://img.shields.io/coveralls/github/devpow112/git-sanitize/main?label=Coverage
+[Coverage Report]: https://coveralls.io/github/devpow112/git-sanitize?branch=main
