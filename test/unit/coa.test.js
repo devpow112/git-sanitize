@@ -1,16 +1,12 @@
 import { describe, it } from 'node:test';
-import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { execute } from '../../src/coa.js';
-import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 
 const createGit = (t, {
   dirtySubmodules = '',
   files = [],
   ignored,
   isRepo = true,
-  notAdded = [],
   root = 'root',
   submodules = ''
 } = {}) => {
@@ -30,8 +26,7 @@ const createGit = (t, {
     revparse: t.mock.fn(async () => root),
     status: t.mock.fn(async () => ({
       files: files.map(path => ({ path })),
-      ignored,
-      not_added: notAdded
+      ignored
     })),
     subModule: t.mock.fn(subModule),
     submoduleUpdate: t.mock.fn(async () => {})
@@ -45,24 +40,6 @@ const captureLogs = t => {
 };
 
 const getArguments = mock => mock.mock.calls.map(call => call.arguments);
-
-const createRoot = async (t, ...files) => {
-  const root = await mkdtemp(join(tmpdir(), 'git-sanitize-'));
-
-  t.after(() => rm(root, { recursive: true, force: true }));
-
-  for (const file of files) {
-    await writeFile(join(root, file), 'temporary');
-  }
-
-  return root;
-};
-
-const failCleanOnce = git => {
-  git.clean.mock.mockImplementationOnce(async () => {
-    throw new Error('Filename too long');
-  });
-};
 
 describe('coa', () => {
   describe('errors', () => {
@@ -148,45 +125,6 @@ describe('coa', () => {
       assert.deepEqual(getArguments(git.submoduleUpdate), [
         [['--recursive', '--init']]
       ]);
-    });
-  });
-
-  describe('clean fallback', () => {
-    it('removes untracked and ignored files when clean fails', async t => {
-      captureLogs(t);
-
-      const root = await createRoot(t, 'untracked', 'ignored');
-      const git = createGit(t, {
-        files: ['untracked'],
-        ignored: ['ignored'],
-        notAdded: ['untracked'],
-        root
-      });
-
-      failCleanOnce(git);
-
-      await execute(git);
-
-      assert.deepEqual(await readdir(root), []);
-      assert.equal(git.clean.mock.callCount(), 2);
-    });
-
-    it('removes untracked files when clean fails', async t => {
-      captureLogs(t);
-
-      const root = await createRoot(t, 'untracked');
-      const git = createGit(t, {
-        files: ['untracked'],
-        notAdded: ['untracked'],
-        root
-      });
-
-      failCleanOnce(git);
-
-      await execute(git);
-
-      assert.deepEqual(await readdir(root), []);
-      assert.equal(git.clean.mock.callCount(), 2);
     });
   });
 });

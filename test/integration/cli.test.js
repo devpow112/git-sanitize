@@ -136,6 +136,17 @@ describe('git sanitize', { concurrency: true }, () => {
     assert.equal(await repo.exists('untracked'), false);
   });
 
+  it('removes untracked paths longer than MAX_PATH', async t => {
+    const { repo } = await setup(t);
+    const nested = join(...Array.from({ length: 30 }, () => 'directory'));
+
+    await mkdir(join(repo.cwd, nested), { recursive: true });
+    await repo.write(join(nested, 'untracked'), 'temporary');
+    await repo.sanitize();
+
+    assert.equal(await repo.exists('directory'), false);
+  });
+
   it('sanitizes the whole repository from a subdirectory', async t => {
     const { directory, repo } = await setup(t);
     const nested = await directory(join('repo', 'nested'));
